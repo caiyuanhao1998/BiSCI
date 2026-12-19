@@ -1,0 +1,2 @@
+-r requirements.txt
+gradio==5.50.0

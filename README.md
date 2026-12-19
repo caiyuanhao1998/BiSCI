@@ -5,8 +5,13 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2305.10299"><img src="https://img.shields.io/badge/arXiv-BiSCI-B31B1B" height="20" style="vertical-align:middle;" alt="arXiv paper"></a>
   <a href="https://arxiv.org/abs/2305.10299"><img src="https://img.shields.io/badge/NeurIPS-2023-FF5797" height="20" style="vertical-align:middle;" alt="NeurIPS 2023"></a>
-  <a href="https://zhuanlan.zhihu.com/p/668862020"><img src="https://img.shields.io/badge/知乎解读-BiSCI-0084FF" height="20" style="vertical-align:middle;" alt="知乎解读"></a>
+  <a href="https://zhuanlan.zhihu.com/p/668862020"><img src="demo/badges/zhihu.svg" height="20" style="vertical-align:middle;" alt="BiSCI 知乎解读"></a>
+</p>
+
+<p align="center">
   <a href="https://huggingface.co/CaiYuanhao/BiSCI"><img src="fig/huggingface_models.svg" height="20" style="vertical-align:middle;" alt="Hugging Face models"></a>
+  <a href="https://huggingface.co/spaces/CaiYuanhao/MST-plus-plus"><img src="fig/demo-rgb-to-hsi.svg" height="20" style="vertical-align:middle;" alt="MST++ RGB-to-HSI demo"></a>
+  <a href="https://huggingface.co/spaces/CaiYuanhao/MST"><img src="fig/demo-sci-reconstruction.svg" height="20" style="vertical-align:middle;" alt="MST SCI reconstruction demo"></a>
 </p>
 
 <h2 align="center">A Toolbox for Binarized Spectral Compressive Imaging Reconstruction</h2>
@@ -26,6 +31,7 @@ BiSCI is a toolbox with **eight binary neural network methods** for spectral com
 
 ### News
 
+- **2026.12.19** Try the [local BiSCI Gradio demo](#gradio-demo) with your own RGB images or the ten included examples.
 - **2026.11.10 :** Pretrained weights are now available on [Hugging Face 🤗](https://huggingface.co/CaiYuanhao/BiSCI), with download commands in the Testing sections.
 
 - **2023.11.27 :** Our BiSCI has been added to the [Awesome-Model-Quantization](https://github.com/htqin/awesome-model-quantization) collection. :tada:
@@ -197,6 +203,30 @@ python train.py --outf ./exp/bisrnet/ --method bisrnet
 
 
 ### 3.2&ensp;Testing
+
+#### Gradio Demo
+
+**Try the online demos without installing anything.** Open [MST++ for RGB-to-HSI](https://huggingface.co/spaces/CaiYuanhao/MST-plus-plus) or [MST for SCI reconstruction](https://huggingface.co/spaces/CaiYuanhao/MST) on Hugging Face Spaces.
+
+To try **BiSCI locally**, activate the Python 3.10 environment from Section 1 and run these commands from the repository root. You can skip the dataset downloads in Section 2.
+
+```bash
+python -m pip install -r requirements-demo.txt
+python app.py
+```
+
+Open [http://127.0.0.1:7876](http://127.0.0.1:7876), choose one of the 10 examples or upload an RGB image, and click **Reconstruct**. Select a band to view it, click a pixel in the reconstructed image to inspect its spectrum, or click **Save .mat** to download the arrays.
+
+![BiSCI local Gradio demo showing the RGB input, simulated CASSI measurement, reconstructed bands and spectral curves](fig/gradio_demo.png)
+
+The demo synthesizes 28 spectral bands from RGB and simulates a CASSI measurement. A pretrained BiSCI model then reconstructs the cube. Use the benchmark below for evaluation against measured spectra.
+
+- The first reconstruction downloads the missing mask and selected checkpoint. Run `python app.py --download-all` once to prepare all eight models for offline use.
+- The demo uses CUDA when available. Run `python app.py --device cpu` for CPU inference with any model except IRNet. Use `--port 7877` to change the port.
+
+The examples, badges and RGB simulation method come from the [MST demo](https://github.com/caiyuanhao1998/MST) ([MIT license](demo/LICENSE-MST.txt)).
+
+#### Simulation benchmark
 
 Download the simulation weights from [Hugging Face](https://huggingface.co/CaiYuanhao/BiSCI). Run from the repository root:
 
