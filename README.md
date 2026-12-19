@@ -95,7 +95,7 @@ BiSCI is a toolbox with **eight binary neural network methods** for spectral com
 
 ## 1. Create Environment:
 
-Use Python 3.10 and an NVIDIA GPU. The following environment was tested with PyTorch 2.5.1 and CUDA 12.1 wheels:
+These commands install the dependencies for training, testing and the [local Gradio demo](#gradio-demo). We tested this environment with Python 3.10, PyTorch 2.5.1 and CUDA 12.1 on an NVIDIA GPU.
 
 ```bash
 git clone https://github.com/caiyuanhao1998/BiSCI.git
@@ -208,10 +208,9 @@ python train.py --outf ./exp/bisrnet/ --method bisrnet
 
 **Try the online demos without installing anything.** Open [MST++ for RGB-to-HSI](https://huggingface.co/spaces/CaiYuanhao/MST-plus-plus) or [MST for SCI reconstruction](https://huggingface.co/spaces/CaiYuanhao/MST) on Hugging Face Spaces.
 
-To try **BiSCI locally**, activate the Python 3.10 environment from Section 1 and run these commands from the repository root. You can skip the dataset downloads in Section 2.
+With the environment from [Section 1](#1-create-environment) active, run the following command from the repository root. You can skip the dataset downloads in Section 2.
 
 ```bash
-python -m pip install -r requirements-demo.txt
 python app.py
 ```
 

@@ -6,3 +6,4 @@ torch==2.5.1
 scipy==1.13.0
 fvcore==0.1.5.post20221221
 huggingface-hub==0.36.0
+gradio==5.50.0
