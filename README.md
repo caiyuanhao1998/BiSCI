@@ -118,7 +118,7 @@ Run the following sections from the repository root unless a `cd` command is sho
 Download the [MST datasets on Hugging Face](https://huggingface.co/datasets/CaiYuanhao/MST) for the experiments you want to run. The two TSA archives include the sensing masks used for both training and testing.
 
 | Dataset | Used for | Hugging Face | Baidu Disk | OneDrive |
-| --- | --- | --- | --- | --- |
+| --- | --- | :---: | --- | --- |
 | `cave_1024_28` | Simulation training | [Download](https://huggingface.co/datasets/CaiYuanhao/MST/resolve/main/cave_1024_28.zip) | [Download](https://pan.baidu.com/s/1X_uXxgyO-mslnCTn4ioyNQ) (`fo0q`) | [Download](https://bupteducn-my.sharepoint.com/:f:/g/personal/mengziyi_bupt_edu_cn/EmNAsycFKNNNgHfV9Kib4osB7OD4OSu-Gu6Qnyy5PweG0A?e=5NrM6S) |
 | `CAVE_512_28` | Real-scene training | [Download](https://huggingface.co/datasets/CaiYuanhao/MST/tree/main/CAVE_512_28) | [Download](https://pan.baidu.com/s/1ue26weBAbn61a7hyT9CDkg) (`ixoe`) | [Download](https://mailstsinghuaeducn-my.sharepoint.com/:f:/g/personal/lin-j21_mails_tsinghua_edu_cn/EjhS1U_F7I1PjjjtjKNtUF8BJdsqZ6BSMag_grUfzsTABA?e=sOpwm4) |
 | `KAIST_CVPR2021` | Real-scene training | [Download](https://huggingface.co/datasets/CaiYuanhao/MST/tree/main/KAIST_CVPR2021) | [Download](https://pan.baidu.com/s/1LfPqGe0R_tuQjCXC_fALZA) (`5mmn`) | [Download](https://mailstsinghuaeducn-my.sharepoint.com/:f:/g/personal/lin-j21_mails_tsinghua_edu_cn/EkA4B4GU8AdDu0ZkKXdewPwBd64adYGsMPB8PNCuYnpGlA?e=VFb3xP) |
