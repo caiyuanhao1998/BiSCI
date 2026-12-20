@@ -35,6 +35,11 @@ def project_header():
         ("BiSCI on Zhihu", "https://zhuanlan.zhihu.com/p/668862020", image("zhihu")),
         ("BiSCI paper on arXiv", "https://arxiv.org/abs/2305.10299", image("arxiv")),
         (
+            "Hugging Face Dataset",
+            "https://huggingface.co/datasets/CaiYuanhao/MST",
+            f"<span>{face}Hugging Face</span><span>Dataset</span>",
+        ),
+        (
             "BiSCI models on Hugging Face",
             "https://huggingface.co/CaiYuanhao/BiSCI",
             f"<span>{face}Hugging Face</span><span>models</span>",
