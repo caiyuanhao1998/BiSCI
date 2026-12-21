@@ -221,8 +221,9 @@ def init_mask(mask_path, mask_type, batch_size):
         input_mask = (Phi_batch, Phi_s_batch)
     elif mask_type == 'Mask':  
         input_mask = mask3d_batch
-    elif mask_type == None:
-        input_mask = None
+    elif mask_type is None:
+        # Keep the sensing mask for measurement synthesis, but omit it from the model input.
+        input_mask = torch.zeros_like(mask3d_batch)
     return mask3d_batch, input_mask
 
 def init_meas(gt, mask, input_setting):

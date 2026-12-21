@@ -16,12 +16,16 @@ parser.add_argument("--trainset_num", default=2000, type=int, help='total number
 parser.add_argument("--testset_num", default=5, type=int, help='total number of testset')
 parser.add_argument("--seed", default=1, type=int, help='Random_seed')
 parser.add_argument("--batch_size", default=1, type=int, help='batch_size')
-parser.add_argument("--isTrain", default=False, type=bool, help='train or test')
+parser.add_argument("--isTrain", type=str.lower, choices=('true', 'false', '1', '0'), default='false',
+                    help='Use false for inference. Run real/train_code/train.py for training.')
 parser.add_argument("--gpu_id", type=str, default='0')
 parser.add_argument("--pretrained_model_path", type=str, default='model_zoo/Real_models/bisrnet.pth')
 parser.add_argument("--save_dir", type=str, default='./results')
 parser.add_argument("--method", type=str, default='bisrnet')
 opt = parser.parse_args()
+opt.isTrain = opt.isTrain in ('true', '1')
+if opt.isTrain:
+    parser.error('For training, run real/train_code/train.py instead of test.py --isTrain True.')
 print(opt)
 
 os.environ["CUDA_DEVICE_ORDER"] = 'PCI_BUS_ID'

@@ -7,10 +7,13 @@ import os
 import numpy as np
 from torch.autograd import Variable
 import datetime
-from option import opt
+from option import opt, parser
 import torch.nn.functional as F
 from pdb import set_trace as stx
 
+
+if opt.input_setting not in ('H', 'HM') or opt.input_mask not in ('Mask', None):
+    parser.error('BiSCI requires aligned 28-band inputs. Use --input_setting H or HM and --input_mask Mask or None.')
 
 os.environ["CUDA_DEVICE_ORDER"] = 'PCI_BUS_ID'
 os.environ["CUDA_VISIBLE_DEVICES"] = opt.gpu_id

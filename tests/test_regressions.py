@@ -34,6 +34,18 @@ class DataRegressionTests(unittest.TestCase):
                 np.random.seed(seed)
                 self.assertTrue(torch.all(shuffle_crop(images, 4) == 1))
 
+    def test_disabling_mask_input_keeps_the_sensing_mask(self):
+        with tempfile.TemporaryDirectory() as directory:
+            savemat(Path(directory) / 'mask.mat', {'mask': np.ones((4, 4))})
+            for folder in ('train_code', 'test_code'):
+                with self.subTest(folder=folder):
+                    utils = runpy.run_path(str(ROOT / 'simulation' / folder / 'utils.py'))
+                    with patch.object(torch.Tensor, 'cuda', lambda tensor: tensor):
+                        sensing, conditioning = utils['init_mask'](directory, None, 2)
+                    self.assertTrue(torch.all(sensing == 1))
+                    self.assertEqual(conditioning.shape, sensing.shape)
+                    self.assertTrue(torch.all(conditioning == 0))
+
     def test_loaders_ignore_metadata_and_accept_directory_without_slash(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
@@ -59,6 +71,41 @@ class OptionRegressionTests(unittest.TestCase):
         self.assertEqual(opt.method, 'bisrnet')
         self.assertEqual(opt.gpu_id, '0')
         self.assertEqual(opt.data_root, '../../datasets/')
+
+    def test_training_keeps_effective_defaults(self):
+        for mode in ('simulation', 'real'):
+            with self.subTest(mode=mode):
+                opt = self.parse(f'{mode}/train_code/option.py')
+                self.assertEqual((opt.input_setting, opt.input_mask), ('H', 'Mask'))
+                self.assertEqual(opt.scheduler, 'CosineAnnealingLR')
+                self.assertEqual(opt.milestones, [50, 100, 150, 200, 250])
+
+    def test_training_uses_explicit_scheduler_and_milestones(self):
+        for mode in ('simulation', 'real'):
+            for milestones in ([10], [10, 25]):
+                with self.subTest(mode=mode, milestones=milestones):
+                    opt = self.parse(f'{mode}/train_code/option.py', '--scheduler', 'MultiStepLR',
+                                     '--milestones', *map(str, milestones))
+                    self.assertEqual(opt.scheduler, 'MultiStepLR')
+                    self.assertEqual(opt.milestones, milestones)
+
+    def test_simulation_inputs_are_configurable_in_training_and_testing(self):
+        for folder in ('train_code', 'test_code'):
+            with self.subTest(folder=folder):
+                path = f'simulation/{folder}/option.py'
+                defaults = self.parse(path)
+                self.assertEqual((defaults.input_setting, defaults.input_mask), ('H', 'Mask'))
+                opt = self.parse(path, '--input_setting', 'HM', '--input_mask', 'None')
+                self.assertEqual(opt.input_setting, 'HM')
+                self.assertIsNone(opt.input_mask)
+
+    def test_real_training_parses_boolean_values(self):
+        path = 'real/train_code/option.py'
+        self.assertIs(self.parse(path).isTrain, True)
+        for value in ('True', 'true', '1', 'False', 'false', '0'):
+            with self.subTest(value=value):
+                opt = self.parse(path, '--isTrain', value)
+                self.assertIs(opt.isTrain, value in ('True', 'true', '1'))
 
     def test_real_data_root_and_sample_count_are_respected(self):
         opt = self.parse('real/train_code/option.py', '--data_root', '/tmp/data',

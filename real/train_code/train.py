@@ -8,11 +8,16 @@ import time
 import datetime
 from torch.autograd import Variable
 import os
-from option import opt
+from option import opt, parser
 
 from torch import optim
 from torch.optim.lr_scheduler import MultiStepLR
 from pdb import set_trace as stx
+
+if not opt.isTrain:
+    parser.error('For inference, run real/test_code/test.py instead of train.py --isTrain False.')
+if opt.input_setting != 'H' or opt.input_mask != 'Mask':
+    parser.error('Real training uses a fixed measurement pipeline. Use --input_setting H and --input_mask Mask.')
 
 os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 os.environ["CUDA_VISIBLE_DEVICES"] = opt.gpu_id
@@ -77,7 +82,8 @@ if __name__ == "__main__":
         loader_train = tud.DataLoader(Dataset, num_workers=8, batch_size=opt.batch_size, shuffle=True)
 
         scheduler.step(epoch)
-        epoch_loss = 0
+        loss_sum = 0.0
+        samples_seen = 0
 
         start_time = time.time()
         for i, (input, label) in enumerate(loader_train):
@@ -86,7 +92,10 @@ if __name__ == "__main__":
             out = model(input)
 
             loss = criterion(out, label)
-            epoch_loss += loss.item()
+            # L1Loss returns a batch mean. Weight a partial final batch by its actual size.
+            batch_size = label.size(0)
+            loss_sum += loss.item() * batch_size
+            samples_seen += batch_size
 
             optimizer.zero_grad()
             loss.backward()
@@ -95,14 +104,15 @@ if __name__ == "__main__":
 
             if i % (1000) == 0:
                 print('%4d %4d / %4d loss = %.10f time = %s' % (
-                    epoch + 1, i, len(Dataset) // opt.batch_size, epoch_loss / ((i + 1) * opt.batch_size),
+                    epoch + 1, i, len(loader_train), loss_sum / samples_seen,
                     datetime.datetime.now()))   
         
         elapsed_time = time.time() - start_time
+        avg_loss = loss_sum / samples_seen
 
         logger.info("===> Epoch {} Complete: Avg. Loss: {:.6f} time: {:.2f} s".
-                    format(epoch+1 , epoch_loss / len(Dataset), elapsed_time))
+                    format(epoch + 1, avg_loss, elapsed_time))
         
-        print('epcoh = %4d , loss = %.10f , time = %4.2f s' % (epoch + 1, epoch_loss / len(Dataset), elapsed_time))
+        print('epcoh = %4d , loss = %.10f , time = %4.2f s' % (epoch + 1, avg_loss, elapsed_time))
         
         torch.save(model.state_dict(), os.path.join(opt.outf, 'model_%03d.pth' % (epoch + 1)))

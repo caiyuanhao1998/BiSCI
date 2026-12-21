@@ -16,22 +16,14 @@ parser.add_argument('--outf', type=str, default='./results/BiSRNet/', help='savi
 # Model specifications
 parser.add_argument('--method', type=str, default='bisrnet', help='method name')
 parser.add_argument('--pretrained_model_path', type=str, default='model_zoo/Simu_models/bisrnet.pth', help='pretrained model directory')
-parser.add_argument("--input_setting", type=str, default='H',
-                    help='the input measurement of the network: H, HM or Y')
-parser.add_argument("--input_mask", type=str, default='Phi',
-                    help='the input mask of the network: Phi, Phi_PhiPhiT or None')
+parser.add_argument("--input_setting", default='H', metavar='MODE',
+                    help='BiSCI simulation supports H (default) and HM')
+parser.add_argument("--input_mask", default='Mask', metavar='MASK',
+                    help='Use Mask (default) or None to zero the mask input channels')
 
 opt = parser.parse_args()
-
-opt.input_setting = 'H'
-opt.input_mask = 'Mask'
-opt.scheduler = 'CosineAnnealingLR'
+if opt.input_mask == 'None':
+    opt.input_mask = None
 
 opt.mask_path = f"{opt.data_root}/TSA_simu_data/"
 opt.test_path = f"{opt.data_root}/TSA_simu_data/Truth/"
-
-for arg in vars(opt):
-    if vars(opt)[arg] == 'True':
-        vars(opt)[arg] = True
-    elif vars(opt)[arg] == 'False':
-        vars(opt)[arg] = False

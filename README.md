@@ -343,7 +343,7 @@ python train.py --outf ./exp/bisrnet/ --method bisrnet
 
 ```
 
-- The training logs, trained models, and reconstructed HSIs will be available in `real/train_code/exp/`
+- The training logs and trained models will be available in `real/train_code/exp/`
 
 
 ### 4.2&ensp;Testing
